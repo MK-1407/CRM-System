@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login | CRM{% endblock %}
+{% block content %}<div class="row justify-content-center mt-5"><div class="col-md-5"><div class="card p-4">
+<h3 class="mb-1">Welcome back</h3><p class="text-secondary">Sign in to manage customer relationships.</p>
+<form method="post"><label class="form-label">Username</label><input class="form-control mb-3" name="username" required>
+<label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" required>
+<button class="btn btn-primary w-100">Login</button></form>
+<p class="small text-secondary mt-3 mb-0">Demo: admin / admin123</p></div></div></div>{% endblock %}
