@@ -35,7 +35,22 @@ def init_db():
     CREATE TABLE IF NOT EXISTS opportunities(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, customer_id INTEGER, lead_id INTEGER, amount REAL NOT NULL DEFAULT 0, stage TEXT NOT NULL DEFAULT 'Prospecting', expected_close TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE SET NULL, FOREIGN KEY(lead_id) REFERENCES leads(id) ON DELETE SET NULL);
     CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, action TEXT NOT NULL, entity TEXT NOT NULL, entity_id INTEGER, details TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(user_id) REFERENCES users(id));
     ''')
-    # Migrate databases created by the earlier MVP.
+    # Migrate databases created by the earlier MVP. Its interactions.customer_id
+    # was NOT NULL, so rebuild that table to support lead-linked interactions.
+    interaction_info = list(db.execute('PRAGMA table_info(interactions)'))
+    customer_col = next((col for col in interaction_info if col['name'] == 'customer_id'), None)
+    if customer_col and customer_col['notnull']:
+        db.execute('ALTER TABLE interactions RENAME TO interactions_legacy')
+        db.execute('''CREATE TABLE interactions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER, lead_id INTEGER,
+            user_id INTEGER, interaction_type TEXT NOT NULL, notes TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE CASCADE,
+            FOREIGN KEY(lead_id) REFERENCES leads(id) ON DELETE CASCADE,
+            FOREIGN KEY(user_id) REFERENCES users(id))''')
+        db.execute('''INSERT INTO interactions(id,customer_id,interaction_type,notes,created_at)
+                      SELECT id,customer_id,interaction_type,notes,created_at FROM interactions_legacy''')
+        db.execute('DROP TABLE interactions_legacy')
     add_column(db, 'users', 'active INTEGER NOT NULL DEFAULT 1')
     add_column(db, 'customers', 'customer_code TEXT')
     add_column(db, 'customers', 'address TEXT')
