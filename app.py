@@ -134,7 +134,7 @@ def edit_customer(cid):
     if not c: flash('Customer not found.','danger'); return redirect(url_for('customers'))
     if request.method=='POST':
         name=request.form.get('name','').strip(); email=request.form.get('email','').strip().lower(); phone=request.form.get('phone','').strip()
-        duplicate=db.execute('SELECT id FROM customers WHERE id!=? AND ((?!='' AND lower(email)=?) OR (?!='' AND phone=?))',(cid,email,email,phone,phone)).fetchone()
+        duplicate=db.execute("SELECT id FROM customers WHERE id!=? AND ((?!='' AND lower(email)=?) OR (?!='' AND phone=?))",(cid,email,email,phone,phone)).fetchone()
         if not name or duplicate: flash('Name is required and email/phone must be unique.','danger')
         else:
             db.execute('UPDATE customers SET customer_code=?,name=?,email=?,phone=?,company=?,address=? WHERE id=?',(request.form.get('customer_code','').strip() or None,name,email,phone,request.form.get('company','').strip(),request.form.get('address','').strip(),cid)); audit('UPDATE','customer',cid,name); db.commit(); flash('Customer updated.','success'); return redirect(url_for('customers'))
@@ -196,7 +196,7 @@ def convert_lead(lid):
         duplicate=lead['email'] and db.execute('SELECT id FROM customers WHERE lower(email)=lower(?)',(lead['email'],)).fetchone()
         if duplicate: flash('A customer with this email already exists; lead was not converted.','danger')
         else:
-            cur=db.execute('INSERT INTO customers(name,email) VALUES(?,?)',(lead['name'],lead['email'])); db.execute('UPDATE interactions SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('UPDATE tasks SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('UPDATE opportunities SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('DELETE FROM leads WHERE id=?',(lid,)); audit('CONVERT','lead',lid,'customer '+str(cur.lastrowid)); db.commit(); flash('Lead converted into a customer.','success')
+            cur=db.execute('INSERT INTO customers(name,email) VALUES(?,?)',(lead['name'],lead['email'])); db.execute('UPDATE interactions SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('UPDATE tasks SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('UPDATE opportunities SET customer_id=?,lead_id=NULL WHERE lead_id=?',(cur.lastrowid,lid)); db.execute('DELETE FROM leads WHERE id=?',(lid,)); audit('CONVERT','lead',lid,'customer '+str(cur.lastrowid)); db.commit(); flash('Lead converted into a customer.','success'); return redirect(url_for('customers'))
     return redirect(url_for('leads'))
 
 @app.route('/opportunities',methods=['GET','POST'])
