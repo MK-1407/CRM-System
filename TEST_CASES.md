@@ -1,6 +1,6 @@
 # Expanded CRM Test Plan
 
-Run automated tests from the project root using `pytest -v`. Record the real result and date after execution. Do not mark a test as passed before running it.
+Run automated tests from the project root using `python -m pytest -v`. Record the real result and date after execution. Do not mark a test as passed before running it.
 
 | Test ID | Requirement(s) | Test procedure | Expected result | Test type |
 |---|---|---|---|---|
@@ -42,6 +42,6 @@ Run automated tests from the project root using `pytest -v`. Record the real res
 
 ## Execution summary
 
-- Automated tests currently present in `tests/test_app.py`: 6 test functions.
-- The table above is the expanded planned test suite, not evidence that all 35 cases have been executed.
+- Automated tests currently present in `tests/test_app.py`: 15 test functions.
+- The table above is the expanded planned test suite, not evidence that all 35 cases have been executed. The automated test file covers the core implemented workflows; NFR and operational cases still require manual or dedicated test tooling.
 - Fill in actual result, status, tester and execution date during testing.

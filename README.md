@@ -3,12 +3,16 @@
 A small Customer Relationship Management application built with Python, Flask and SQLite.
 
 ## Features
-- Login/logout with administrator and sales roles
-- Customer creation, listing, searching and deletion
-- Lead tracking and lead-to-customer conversion
-- Follow-up task creation and completion
-- Customer interaction logging
-- Dashboard summary and administrator user creation
+- Login/logout with hashed passwords, administrator/sales roles and account deactivation
+- Customer create, read, update and delete; customer IDs, address fields, search and duplicate checks
+- Lead management, status updates, interaction logging and lead-to-customer conversion
+- Sales opportunities with estimated value and pipeline stages
+- Interaction history for customers and leads
+- Follow-up tasks with assignee, customer/lead links, priority, status and overdue indicator
+- Dashboard and summary reports; customer CSV export
+- Administrator audit log and SQLite database backup download
+- SQLite persistence and automated pytest test suite
+
 
 ## Setup
 ```bash
@@ -24,10 +28,10 @@ Open http://127.0.0.1:5000
 - Username: `admin`
 - Password: `admin123`
 
-Change the demo password and `SECRET_KEY` before any real deployment. This is an academic MVP, not a production-ready CRM.
+Change the demo password and `SECRET_KEY` before any real deployment. This is an academic MVP, not a production-ready CRM. Notifications, PDF export, automated backup scheduling/restore, HTTPS deployment, and formal load/availability testing are not implemented. Configure a strong SECRET_KEY and change the demo password before deployment.
 
 ## Tests
-Run `pytest -v`. See `TEST_CASES.md` for the test scenarios and known manual checks.
+Run `python -m pytest -v`. See `TEST_CASES.md` for automated scenarios and remaining manual/non-functional checks.
 
 ## Structure
 - `app.py`: routes, SQLite schema, authentication and application logic

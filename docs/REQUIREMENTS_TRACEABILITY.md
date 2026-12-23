@@ -12,37 +12,37 @@ Legend: **Implemented** = present in the prototype; **Partial** = only a subset 
 | FR-02 | Implemented | Invalid login displays flash error |
 | FR-03 | Partial | `/logout` clears session; production cookie/session hardening remains |
 | FR-04 | Partial | Admin-only user management; finer-grained permissions are not implemented |
-| FR-05 | Partial | Admin can create users; update/deactivate operations are missing |
+| FR-05 | Partial | Admin can create and activate/deactivate users; user profile editing and password reset are absent |
 | FR-06 | Implemented | Customer creation form and route |
-| FR-07 | Partial | SQLite primary key is unique; address field and full contact model are missing |
-| FR-08 | Partial | Customer listing exists; update operation is missing |
+| FR-07 | Partial | Unique internal ID/customer code, address and contact fields exist; broader contact model is limited |
+| FR-08 | Implemented | Customer listing and edit route are available |
 | FR-09 | Partial | Delete exists; archive and per-role delete policy are missing |
-| FR-10 | Not implemented | No duplicate-detection constraint or configured matching rule |
-| FR-11 | Partial | Search by name/company; email and additional filters are missing |
+| FR-10 | Partial | Duplicate email/phone and customer-code checks exist; fuzzy name/company deduplication is absent |
+| FR-11 | Partial | Search by name, company, email and phone; advanced filters are absent |
 | FR-12 | Implemented | Lead creation and listing |
 | FR-13 | Partial | Name/email/source/status exist; assigned representative and full contact details are missing |
-| FR-14 | Partial | Status can be selected at creation; status-edit workflow is missing |
-| FR-15 | Partial | Lead conversion exists; duplicate prevention and qualification enforcement are missing |
-| FR-16 | Not implemented | Sales opportunity module is absent |
-| FR-17 | Partial | A call interaction can be logged; full interaction types/editing are missing |
-| FR-18 | Partial | Interaction has a customer foreign key; lead association is absent |
-| FR-19 | Not implemented | Interaction history view is absent |
-| FR-20 | Partial | Timestamp and type are stored; complete interaction entry UI is absent |
-| FR-21 | Partial | Tasks exist but are not linked to CRM records |
-| FR-22 | Partial | Title, due date and priority exist; assigned user and description fields are missing |
-| FR-23 | Partial | Completion is supported; In Progress state is missing |
-| FR-24 | Not implemented | Upcoming/overdue task views are absent |
+| FR-14 | Implemented | Lead status can be updated through New, Contacted, Qualified and Lost |
+| FR-15 | Partial | Lead conversion creates a customer and moves linked interactions/tasks/opportunities; duplicate email is blocked; qualification enforcement is absent |
+| FR-16 | Partial | Opportunity creation and stage updates exist; editing all deal fields and advanced forecasting are absent |
+| FR-17 | Partial | Customer/lead interaction notes can be logged; full type selection, editing and deletion are absent |
+| FR-18 | Implemented | Interactions can be linked to either a customer or a lead |
+| FR-19 | Implemented | Central interaction history page lists customer and lead interactions |
+| FR-20 | Partial | Timestamp, type, notes and logging user are stored; richer interaction entry/editing is absent |
+| FR-21 | Implemented | Tasks can be linked to customers or leads |
+| FR-22 | Partial | Tasks support title, due date, priority and assignee; description field is absent |
+| FR-23 | Implemented | Pending, In Progress and Completed states are supported |
+| FR-24 | Partial | Overdue tasks are flagged and counted; dedicated upcoming-task filtering is absent |
 | FR-25 | Not implemented | Notifications/reminders are absent |
-| FR-26 | Partial | Dashboard counts exist; detailed reports are absent |
+| FR-26 | Partial | Dashboard and report summary include customer, lead, won-deal, pipeline and overdue-task metrics; advanced reports are absent |
 | FR-27 | Partial | Dashboard summary is visible to authenticated roles; permission-specific sales summary is absent |
 | FR-28 | Not implemented | Report filters are absent |
 | FR-29 | Partial | Dashboard metrics are readable; report presentation is not implemented |
-| FR-30 | Not implemented | CSV/PDF export is absent |
-| FR-31 | Partial | Users, customers, leads, tasks and interactions are stored; sales opportunities are absent |
+| FR-30 | Partial | Customer CSV export exists; PDF export and report-specific exports are absent |
+| FR-31 | Implemented | SQLite stores users, customers, leads, tasks, interactions, opportunities and audit events |
 | FR-32 | Partial | Basic required-field checks exist; comprehensive server-side validation is needed |
 | FR-33 | Partial | Flash messages cover selected errors; consistent error handling is incomplete |
-| FR-34 | Not implemented | No audit-log table or audit event workflow |
-| FR-35 | Not implemented | No backup/restore procedure is included |
+| FR-34 | Partial | Selected create/update/delete/convert actions are recorded; audit coverage is not exhaustive |
+| FR-35 | Partial | Admin can download an SQLite online backup; scheduled backups and a tested restore workflow are absent |
 
 ## Non-functional requirements
 
@@ -77,4 +77,4 @@ Legend: **Implemented** = present in the prototype; **Partial** = only a subset 
 
 ## Important viva statement
 
-The prototype demonstrates a subset of the SRS. Requirements marked Partial, Not implemented, or Not verified must not be claimed as completed. They can be explained as limitations and future work.
+The expanded prototype implements more CRM workflows, but several requirements remain partial or unverified. In particular, notifications, PDF export, scheduled backup/restore, HTTPS deployment, security hardening, accessibility, cross-browser verification, load testing and uptime evidence are not complete. Do not claim these as completed.

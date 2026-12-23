@@ -19,7 +19,10 @@ main{max-width:1100px}.table{vertical-align:middle}
 <a class="nav-link" href="{{ url_for('customers') }}">Customers</a>
 <a class="nav-link" href="{{ url_for('leads') }}">Leads</a>
 <a class="nav-link" href="{{ url_for('tasks') }}">Tasks</a>
-{% if session.get('role') == 'admin' %}<a class="nav-link" href="{{ url_for('users') }}">Users</a>{% endif %}
+<a class="nav-link" href="{{ url_for('opportunities') }}">Opportunities</a>
+<a class="nav-link" href="{{ url_for('interactions') }}">Interactions</a>
+<a class="nav-link" href="{{ url_for('reports') }}">Reports</a>
+{% if session.get('role') == 'admin' %}<a class="nav-link" href="{{ url_for('users') }}">Users</a><a class="nav-link" href="{{ url_for('audit_log') }}">Audit</a><a class="nav-link" href="{{ url_for('backup_database') }}">Backup</a>{% endif %}
 {% endif %}
 </div>
 {% if session.get('user_id') %}<span class="text-white me-3">{{ session.get('username') }} ({{ session.get('role') }})</span><a class="btn btn-sm btn-outline-light" href="{{ url_for('logout') }}">Logout</a>{% endif %}
