@@ -1,0 +1,21 @@
+Current repository history (created during this preparation):
+
+*   e530d35 (HEAD -> main, tag: v1.1.0) merge: integrate release and development documentation
+|\  
+| * 57e1abd (docs/release-readiness) docs: document SCM workflow and project limitations
+|/  
+*   45153b7 merge: integrate requirement traceability and test plan
+|\  
+| * e7bff58 (testing/traceability) test: map requirements to implementation and test scenarios
+|/  
+*   117f677 merge: integrate expanded SRS baseline
+|\  
+| * 5f66f89 (requirements/srs-baseline) docs: baseline 35 functional and 26 quality requirements
+|/  
+* 415980f chore: initialise Flask CRM prototype
+
+Branches:
+docs/release-readiness
+* main
+  requirements/srs-baseline
+  testing/traceability
